@@ -528,6 +528,21 @@ export const openSource: Topic = {
           url: "https://huggingface.co/blog",
         },
       }),
+      // Added 2026-11-30 by the daily steward from the Hugging Face blog RSS
+      // feed (post published 2026-11-20). Scores are the pi rows of its "Final
+      // evaluation results"; the caveat is its own "Open question" section.
+      spark("Train the model for its harness", {
+        type: "microread",
+        title: "Harness adapters: a LoRA per agent",
+        body: "A model isn't tuned for your agent's harness, so train a small adapter that is. Hugging Face froze Qwen3.8-27B and used RL to train one LoRA inside each of three harnesses: pi, Hermes Agent and OpenCode. With thinking off, pi went from 39.2% to 64.7% on the 51 hardest SWE-bench Pro tasks. On tasks both versions solved, the adapters made at least 53% fewer tool calls. The catch, from the authors: the adapted model writes short reasoning-like text before tool calls, so some of the gain may be thinking leaking back in.",
+        takeaway: "Model + harness is the unit to tune. Compare against the thinking-on baseline before you credit the adapter.",
+        source: {
+          name: "Hugging Face",
+          url: "https://huggingface.co/blog/harness-adapters-at-scale",
+        },
+        category: "tooling",
+        addedAt: "2026-11-30",
+      }),
       spark("browser-use", {
         type: "microread",
         title: "Open-source browser agents",
@@ -724,16 +739,20 @@ export const openSource: Topic = {
         category: "tooling",
         addedAt: "2026-05-01",
       }),
-      spark("GLM-5.3: the gains came from post-training", {
+      // Refreshed 2026-11-30 by the daily steward. Was GLM-5.3 (August).
+      // GLM-5.4 facts and weight status are from Simon Willison's post (Atom
+      // feed, 2026-11-23); Inkling layer counts and the variable-loop variant
+      // are from https://huggingface.co/blog/inkling2mini (2026-11-20).
+      spark("GLM-5.4: deeper without more weights", {
         type: "microread",
-        title: "Same base model, much better agent",
-        body: "Z.ai shipped GLM-5.3 open-weights in late August 2026, and the interesting part is what didn't change: it runs the *same base model* as GLM-5.2. Every gain came from post-training. That bought a 50% jump on Z.ai's in-house code bench, Terminal Bench 3.0 going from 4.6 to 28.3, and open-source SOTA on Agents' Last Exam. Cyber capability grew fastest of all — it leads CyberGym (84.5) on vulnerability discovery and more than doubles 5.2 on exploitation benchmarks. Still a 1M-token MoE (256 experts, 8 active per token). Watch the license: 5.3 ships under Z.ai's own terms, not MIT like 5.2.",
-        takeaway: "Same base model, big gains — the frontier moved in post-training, not pre-training.",
+        title: "Run the same layers again",
+        body: "GLM-5.3's gains came from post-training. GLM-5.4 changes the architecture: it's Z.ai's first looped transformer. A group of layers runs several times per pass, reusing the same weights to refine its earlier work. Thinking Machines' Inkling 2 Mini does it too: 24 stored layers, but the middle 12 run three times, so 48 layer visits per token. The catch: looping saves stored weights, not compute. Inkling 2 Mini is on Hugging Face today. At launch, GLM-5.4's weights weren't out; Z.ai says they'll follow safety hardening.",
+        takeaway: "Same weights, more passes: looping adds depth without parameters, but you still pay for every pass.",
         category: "news",
-        addedAt: "2026-08-31",
+        addedAt: "2026-11-30",
         source: {
-          name: "Hugging Face",
-          url: "https://huggingface.co/zai-org/GLM-5.3",
+          name: "Simon Willison",
+          url: "https://simonwillison.net/2026/Nov/23/glm-54/",
         },
       }),
       spark("Tip & Trick", {
