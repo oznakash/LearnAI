@@ -667,6 +667,18 @@ export const aiDevtools: Topic = {
         category: "pattern",
         addedAt: "2026-11-09",
       }),
+      // Added 2026-12-07 by the daily steward from Simon Willison's Atom feed
+      // (post dated 2026-12-07). The four smells are the ones he names from
+      // Taylor Finley's Gist.
+      spark("UI smells give the agent away", {
+        type: "microread",
+        title: "Your UI has LLM tells too",
+        body: "You know the text tells: \"worth naming\", \"No X, no Y\". Simon Willison notes UIs built with Claude have tells as well, collected in a Gist by Taylor Finley. Four he keeps hitting: tiny ALL-CAPS monospace \"eyebrow\" labels over every section; copy that leaks context, like \"All files processed locally in your browser\" on any file picker; cards with a colored curved top border, nested inside more cards; and marketing copy on every screen. The Gist is written to paste into an agent for an audit pass. On his own project it caught one he'd missed.",
+        takeaway: "Before you ship an agent-built UI, run a smell audit the way you'd lint code.",
+        source: { name: "Simon Willison", url: "https://simonwillison.net/2026/Dec/7/llm-ui-smells/" },
+        category: "pattern",
+        addedAt: "2026-12-07",
+      }),
       spark("Pattern match: review roles", {
         type: "patternmatch",
         prompt: "Match each reviewer to its strength",
