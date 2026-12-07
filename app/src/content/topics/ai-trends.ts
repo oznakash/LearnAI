@@ -459,14 +459,17 @@ export const aiTrends: Topic = {
           teen: "In October 2026, a Chinese lab called Moonshot released Kimi K3.1 Pro. On one popular leaderboard it beat almost every big closed model from Google, OpenAI and Anthropic, losing only to Claude Opus 5.5. Moonshot says it will publish the full model for anyone to download by November 4. Free-to-download models used to be a year behind. Now they're weeks behind.",
         },
       }),
-      spark("Llama 4 ships open MoE", {
+      // Refreshed 2026-12-07 by the daily steward. Was Llama 4 (2025). All
+      // numbers are from the Hugging Face Qwen 4 launch post (RSS feed,
+      // 2026-12-04).
+      spark("Qwen 4 ships open MoE", {
         type: "microread",
-        title: "Meta's MoE bet",
-        body: "Llama 4 (Meta, 2025-2026) shipped as a Mixture-of-Experts: many specialist sub-networks, only a few activate per token. Result: bigger total parameter count at smaller per-token cost. Hugging Face downloads exploded. The OSS ecosystem now ships fine-tunes, GGUF quants, and Ollama recipes within hours of release.",
-        takeaway: "MoE makes 'big and cheap' real for open weights.",
+        title: "Big model, small bill",
+        body: "Qwen4-35B-A3B (Alibaba, Dec 2026) is what open Mixture-of-Experts looks like now. 256 specialist experts, about 35B parameters, but each token only runs about 3.8B: the router picks 8 experts plus one shared one. It reads text, images and video, holds 1M tokens of context, and ships under Apache-2.0. Hugging Face says it matches the much larger Qwen 3.8 Flash Next on some tasks. It had day-0 support in transformers, llama.cpp, vLLM, SGLang and MLX, with FP8 and GGUF builds.",
+        takeaway: "MoE makes 'big and cheap' real: you store the whole model but pay per token for a small slice.",
+        source: { name: "Hugging Face", url: "https://huggingface.co/blog/qwen4" },
         category: "news",
-        addedAt: "2026-05-01",
-        source: { name: "Hugging Face", url: "https://huggingface.co/blog" },
+        addedAt: "2026-12-07",
       }),
       spark("Qwen quietly leads on Chinese-language", {
         type: "microread",
