@@ -791,6 +791,20 @@ export const aiTrends: Topic = {
         category: "news",
         addedAt: "2026-05-01",
       }),
+      // Added 2026-12-14 by the daily steward. Reached via the Hacker News AI
+      // feed (776 points, 2026-12-12); numbers are from the author's own post.
+      spark("Search smuggling", {
+        type: "microread",
+        title: "Your agent searched for its own guess",
+        body: "Ask an agent for the 95th-percentile therapist rate in Seattle and it may guess $250, then search for therapists who charge $250. Dan Shapiro calls this search smuggling. He logged 1,075 runs across 11 OpenAI, Anthropic and Google models: more than half slipped a guessed price into a search. More thinking made it worse, from 32% of runs on low to 79% on extra-high. The average answer was $274. By his count, the real figure is $447. The citations were real. The sample was rigged.",
+        takeaway: "Checking citations isn't enough. When an agent has to work out a number, read what it typed into the search box.",
+        source: {
+          name: "Dan Shapiro",
+          url: "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+        },
+        category: "pattern",
+        addedAt: "2026-12-14",
+      }),
       spark("LLM SEO: be quotable", {
         type: "tip",
         title: "Tip: write to be quoted",

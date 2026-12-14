@@ -21,22 +21,20 @@ export const aiNews: Topic = {
         category: "principle",
         addedAt: "2026-04-20",
       }),
-      // Refreshed 2026-10-12 by the daily steward. The previous version named
-      // Opus 5 as the GA frontier — superseded by Opus 5.5 (released
-      // 2026-09-22, the first model in the Claude 5.5 family). Reached via the
-      // Two Minute Papers feed entry of 2026-09-24, which links the
-      // announcement; facts below are from the announcement itself.
+      // Refreshed 2026-12-14 by the daily steward. The previous version covered
+      // Claude Opus 5.5 (2026-09-22). Reached via the Hacker News AI feed (525
+      // points, 2026-12-11); every number is from the Artificial Analysis post.
       spark("Long-context is a refactor signal", {
         type: "microread",
-        title: "Claude Opus 5.5 replaces Opus 5",
-        body: "Anthropic released Claude Opus 5.5 on 22 September 2026, the first model in the Claude 5.5 family (Sonnet 5.5 and Haiku 5.5 followed). Anthropic says it performs at the level of Claude Fable 5.1 on most work and costs about 40% less to run than Opus 5: $4/$20 per million input/output tokens, and cache reads, the bulk of agent and coding spend, drop 60% to $0.20. Thinking can no longer be switched off. If you wired a pipeline against Opus 5, re-run your house eval before you migrate.",
-        takeaway: "Every frontier bump is a refactor signal: re-check your prompts, your caching, and your bill, not just the benchmark.",
+        title: "GPT-6.3 Astra: one point behind, 4x cheaper",
+        body: "GPT-6.3 Astra (OpenAI, Dec 2026) scores 64 on the Artificial Analysis index, one point behind Claude Fable 5.2. The bill is the story: $6.13 per index task against $26.54. But the list price has a cliff. Under 272K input tokens you pay $8/$40 per million. Go over and the whole request jumps to $16/$60. Its measured hallucination rate also rose 5 points, to 64%. Before you switch, check how long your prompts run and re-run your own eval.",
+        takeaway: "Every frontier bump is a refactor signal: re-check your prompts, your context length, and your bill, not just the benchmark.",
         source: {
-          name: "Anthropic",
-          url: "https://www.anthropic.com/claude-opus-5-5",
+          name: "Artificial Analysis",
+          url: "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
         },
         category: "news",
-        addedAt: "2026-10-12",
+        addedAt: "2026-12-14",
       }),
       spark("The two-sources rule", {
         type: "microread",
