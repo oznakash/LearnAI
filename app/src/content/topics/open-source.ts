@@ -492,6 +492,21 @@ export const openSource: Topic = {
         category: "tooling",
         addedAt: "2026-05-01",
       }),
+      // Added 2026-12-30 by the daily steward. Reached via the Hugging Face blog
+      // feed (2026-12-11). HiddenBench numbers are from Table 2 of that post,
+      // which reports He et al.; the same-information result is from the same post.
+      spark("Share facts, not votes", {
+        type: "microread",
+        title: "Your agents are copying each other",
+        body: "Give four agents different clues, plus a few that point to a wrong answer. On the HiddenBench test, agents chatting on a shared message board got 37% right. In another setup, with shared comments, an agent reported three teammates' picks, and all four followed them to the wrong answer. Told to forward evidence instead, they hit 96%, about level with one agent holding every clue (94%). But when all agents saw the same information, debating did no better than a simple vote on the same token budget.",
+        takeaway: "Use several agents when each one sees something different. Have them pass along evidence, not conclusions.",
+        source: {
+          name: "Hugging Face",
+          url: "https://huggingface.co/blog/training-swarms-part-2",
+        },
+        category: "pattern",
+        addedAt: "2026-12-30",
+      }),
       spark("AutoGen's research roots", {
         type: "microread",
         title: "Why AutoGen still matters",
