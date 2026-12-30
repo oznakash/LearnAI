@@ -144,15 +144,23 @@ export const frontierCompanies: Topic = {
         category: "company",
         addedAt: "2026-05-01",
       }),
+      // Refreshed 2026-12-30 by the daily steward. The previous version listed
+      // three sizes and defaulted to Sonnet. Reached via Simon Willison's feed
+      // (2026-12-21, Claude 5.6 release); lineup, prices and the "start with
+      // Opus" advice are from Anthropic's models overview page.
       spark("The Claude family map", {
         type: "microread",
-        title: "Haiku, Sonnet, Opus",
-        body: "Anthropic ships Claude in three sizes. Haiku — small, cheap, fast, good for classification + routing. Sonnet — the workhorse most production traffic flows through, strong coding + tool use. Opus — top tier, best at hard reasoning + long agentic runs. Default: start with Sonnet for everything, drop to Haiku for throughput, escalate to Opus when Sonnet is wrong.",
-        takeaway: "Default Sonnet. Drop to Haiku for cost. Escalate to Opus for reasoning.",
+        title: "Haiku, Sonnet, Opus, Fable",
+        body: "Claude now comes in four sizes. Prices are per million input/output tokens, December 2026. Haiku 5.5 (from $0.10/$0.50): classification, extraction, routing. Sonnet 5.6 ($2/$10): fast all-rounder. Opus 5.6 ($4/$20): long coding and knowledge work. Fable 5.2 ($8/$40): the hardest reasoning and longest agent runs. Anthropic's own advice is to start with Opus for most work, and move to Fable for the most demanding jobs or when Opus at higher effort still fails your evals.",
+        takeaway: "Start with Opus. Drop to Sonnet or Haiku for volume. Step up to Fable when your evals say so.",
+        source: {
+          name: "Anthropic",
+          url: "https://platform.claude.com/docs/en/about-claude/models/overview",
+        },
         category: "company",
-        addedAt: "2026-05-01",
+        addedAt: "2026-12-30",
         bodyByAgeBand: {
-          teen: "Claude comes in three sizes named after poetry: Haiku (small, fast, cheap), Sonnet (the everyday one, balanced), and Opus (the biggest, slowest, smartest). The trick is matching the size to the job — using Opus for tagging emails is like driving a tank to school.",
+          teen: "Claude comes in four sizes: Haiku (fast and very cheap), Sonnet (quick all-rounder), Opus (long, tricky projects), and Fable (the hardest problems, and the priciest). The trick is matching the size to the job. Using Fable to sort emails is like driving a tank to school.",
         },
       }),
       spark("Constitutional AI in one line", {
